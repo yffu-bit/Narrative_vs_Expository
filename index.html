@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>認識說明文：中菜的美味秘密</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f9f3e9;
+            color: #5c3d1e;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            background-color: #d14343;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        h2 {
+            color: #d14343;
+            border-bottom: 2px solid #d14343;
+            padding-bottom: 8px;
+        }
+        .section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .article-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .article {
+            flex: 1;
+            min-width: 300px;
+            padding: 15px;
+            border: 1px solid #e0c9a6;
+            border-radius: 8px;
+            background-color: #fffbf0;
+        }
+        .article-title {
+            text-align: center;
+            font-weight: bold;
+            color: #d14343;
+            margin-bottom: 10px;
+        }
+        .question {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .technique-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .technique-card {
+            background-color: #fff;
+            border: 1px solid #e0c9a6;
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.3s;
+        }
+        .technique-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .technique-name {
+            font-weight: bold;
+            color: #d14343;
+            margin-bottom: 8px;
+        }
+        .matching-game {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .matching-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .matching-item {
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .technique-item {
+            background-color: #f0e6d2;
+            border: 2px dashed #d14343;
+        }
+        .example-item {
+            background-color: #e8f4f8;
+            border: 2px dashed #4a90a4;
+        }
+        .selected {
+            transform: scale(1.03);
+            box-shadow: 0 0 8px rgba(209, 67, 67, 0.5);
+        }
+        .correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+        }
+        button {
+            background-color: #d14343;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 10px 5px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #b53535;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .food-image {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .food-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        @media (max-width: 768px) {
+            .matching-game {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>認識說明文：中菜的美味秘密</h1>
+            <p>讓我們一起探索記敘文和說明文的分別！</p>
+        </header>
+
+        <div class="section">
+            <h2>第一站：比一比</h2>
+            <p>閱讀下面兩篇關於中菜的文章，看看它們有什麼不同？</p>
+            
+            <div class="article-container">
+                <div class="article">
+                    <div class="article-title">記敘文：〈難忘的飲茶體驗〉</div>
+                    <p>上星期日，爸爸媽媽帶我和妹妹去酒樓「飲茶」，這是我第一次體驗這種熱鬧的飲食文化。一走進酒樓，就聽到人聲鼎沸，點心車在餐桌間穿梭，傳來陣陣香氣。我們坐下來，一位推著點心車的阿姨熱情地向我們推薦：「試試蝦餃吧，很好吃的！」我夾了一個，外皮晶瑩剔透，咬下去，裡面是滿滿的鮮蝦，口感彈牙，味道鮮美極了！妹妹最愛的是甜甜的叉燒包。我們一家人邊吃邊聊天，度過了一個非常愉快的上午。這次飲茶的經歷，讓我愛上了中式點心。</p>
+                </div>
+                
+                <div class="article">
+                    <div class="article-title">說明文：〈美味的點心——蝦餃〉</div>
+                    <p>蝦餃是廣東點心「四大天王」之一，深受人們喜愛。它的外形精緻，通常有至少8道褶皺，像一彎新月。蝦餃的皮主要由澄粉製成，所以看起來晶瑩剔透。它的餡料主要是新鮮蝦肉，有時會加入少許豬肉和竹筍來增加風味和口感。與常見的餃子不同，蝦餃是用蒸的方式烹調，這樣能保持食材的原汁原味。據點心師傅說，一隻好的蝦餃要求「皮白如雪，薄如紙」，餡料爽口彈牙。品嚐蝦餃時，可以蘸一點醬油，風味更佳。</p>
+                </div>
+            </div>
+            
+            <div class="food-image">
+                <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="各式點心">
+            </div>
+            
+            <div class="question">
+                <p><strong>想一想：</strong></p>
+                <ul>
+                    <li>讀完第一篇文章，你有什麼感覺？讀完第二篇，你知道了什麼？</li>
+                    <li>你覺得第一篇作者為什麼要寫這篇文章？第二篇作者呢？</li>
+                    <li>第一篇出現了哪些人物？第二篇呢？</li>
+                    <li>哪一篇文章用了很多形容感覺的詞語？哪一篇文章用了很多描述事實的詞語？</li>
+                </ul>
+            </div>
+            
+            <div class="question" style="background-color: #f0e6d2;">
+                <p><strong>老師總結：</strong></p>
+                <p><strong>記敘文</strong>：像講故事，有時間、地點、人物、事情經過，重點是<strong>分享經歷和感受</strong>。</p>
+                <p><strong>說明文</strong>：像一位小老師，客觀地<strong>介紹事物的特點、構造、成因、功能等</strong>，重點是傳遞知識。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>第二站：認識說明手法</h2>
+            <p>說明文會使用不同的說明手法來幫助讀者理解。讓我們認識六種常見的說明手法：</p>
+            
+            <div class="technique-grid">
+                <div class="technique-card">
+                    <div class="technique-name">1. 舉例說明</div>
+                    <p>通過具體例子，讓說明更清楚。</p>
+                    <p><em>例子：</em>「廣東點心種類很多，<strong>例如蝦餃、燒賣和叉燒包</strong>。」</p>
+                </div>
+                
+                <div class="technique-card">
+                    <div class="technique-name">2. 數字說明</div>
+                    <p>用具體的數字增加說服力。</p>
+                    <p><em>例子：</em>「一隻標準的蝦餃通常有<strong>至少8道</strong>褶皺。」</p>
+                </div>
+                
+                <div class="technique-card">
+                    <div class="technique-name">3. 定義說明</div>
+                    <p>解釋事物是什麼，或說明一個概念。</p>
+                    <p><em>例子：</em>「『飲茶』是廣東傳統的飲食文化，<strong>指的是人們到茶樓喝茶，並搭配點心食用</strong>。」</p>
+                </div>
+                
+                <div class="technique-card">
+                    <div class="technique-name">4. 比較說明</div>
+                    <p>把要說明的事物與讀者熟悉的事物比較。</p>
+                    <p><em>例子：</em>「<strong>與常見的餃子不同</strong>，蝦餃是用蒸的方式烹調的。」</p>
+                </div>
+                
+                <div class="technique-card">
+                    <div class="technique-name">5. 比喻說明</div>
+                    <p>用打比方的方法，讓描述更生動、更容易想像。</p>
+                    <p><em>例子：</em>「蝦餃的外形<strong>像一彎新月</strong>。」「蝦餃皮要求『<strong>薄如紙</strong>』。」</p>
+                </div>
+                
+                <div class="technique-card">
+                    <div class="technique-name">6. 引用說明</div>
+                    <p>引用專家的話或古語、俗語來證明。</p>
+                    <p><em>例子：</em>「<strong>據點心師傅說</strong>，一隻好的蝦餃要求『皮白如雪，薄如紙』。」</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>第三站：配對小遊戲</h2>
+            <p>請將右邊的例子與左邊的說明手法配對起來。點選一個說明手法，再點選一個例子來配對。</p>
+            
+            <div class="matching-game">
+                <div class="matching-column">
+                    <h3>說明手法</h3>
+                    <div class="matching-item technique-item" data-id="1">舉例說明</div>
+                    <div class="matching-item technique-item" data-id="2">數字說明</div>
+                    <div class="matching-item technique-item" data-id="3">定義說明</div>
+                    <div class="matching-item technique-item" data-id="4">比較說明</div>
+                    <div class="matching-item technique-item" data-id="5">比喻說明</div>
+                    <div class="matching-item technique-item" data-id="6">引用說明</div>
+                </div>
+                
+                <div class="matching-column">
+                    <h3>例子</h3>
+                    <div class="matching-item example-item" data-match="3">A. 月餅是中秋節的傳統食品，<strong>象徵著家庭團圓和美滿</strong>。</div>
+                    <div class="matching-item example-item" data-match="1">B. 這家餐廳的招牌菜是北京烤鴨，<strong>例如『片皮鴨』就是最受歡迎的吃法</strong>。</div>
+                    <div class="matching-item example-item" data-match="6">C. <strong>一位美食家曾稱讚</strong>，這道菜達到了「色香味俱全」的境界。</div>
+                    <div class="matching-item example-item" data-match="4">D. 這道麻婆豆腐<strong>雖然看起來紅通通的，但它的辣度其實比四川當地的版本要低</strong>，更適合本地人的口味。</div>
+                    <div class="matching-item example-item" data-match="2">E. 做這道湯需要<strong>足足熬煮6個小時</strong>，才能讓湯汁變得濃郁。</div>
+                    <div class="matching-item example-item" data-match="5">F. 剛出籠的小籠包，<strong>像一個個飽滿的小燈籠</strong>，非常可愛。</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="checkAnswers">檢查答案</button>
+                <button id="resetGame">重新開始</button>
+            </div>
+            
+            <div id="result" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let selectedTechnique = null;
+            let selectedExample = null;
+            const matches = {};
+            
+            // 選擇說明手法
+            document.querySelectorAll('.technique-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    // 取消之前的选择
+                    document.querySelectorAll('.technique-item').forEach(i => {
+                        i.classList.remove('selected');
+                    });
+                    
+                    this.classList.add('selected');
+                    selectedTechnique = this.getAttribute('data-id');
+                    
+                    // 如果已經選擇了例子，檢查配對
+                    if (selectedExample) {
+                        checkMatch();
+                    }
+                });
+            });
+            
+            // 選擇例子
+            document.querySelectorAll('.example-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    // 取消之前的选择
+                    document.querySelectorAll('.example-item').forEach(i => {
+                        i.classList.remove('selected');
+                    });
+                    
+                    this.classList.add('selected');
+                    selectedExample = this.getAttribute('data-match');
+                    
+                    // 如果已經選擇了說明手法，檢查配對
+                    if (selectedTechnique) {
+                        checkMatch();
+                    }
+                });
+            });
+            
+            // 檢查配對
+            function checkMatch() {
+                if (selectedTechnique && selectedExample) {
+                    const techniqueItem = document.querySelector(`.technique-item[data-id="${selectedTechnique}"]`);
+                    const exampleItem = document.querySelector(`.example-item[data-match="${selectedExample}"]`);
+                    
+                    if (selectedTechnique === selectedExample) {
+                        // 正確配對
+                        techniqueItem.classList.add('correct');
+                        exampleItem.classList.add('correct');
+                        matches[selectedTechnique] = true;
+                        
+                        // 顯示成功訊息
+                        const techniqueName = techniqueItem.textContent;
+                        document.getElementById('result').textContent = `恭喜！「${techniqueName}」配對正確！`;
+                        document.getElementById('result').className = 'result success';
+                        document.getElementById('result').style.display = 'block';
+                    } else {
+                        // 錯誤配對
+                        techniqueItem.classList.add('incorrect');
+                        exampleItem.classList.add('incorrect');
+                        
+                        document.getElementById('result').textContent = '配對不正確，請再試一次！';
+                        document.getElementById('result').className = 'result';
+                        document.getElementById('result').style.display = 'block';
+                    }
+                    
+                    // 重置選擇
+                    setTimeout(() => {
+                        selectedTechnique = null;
+                        selectedExample = null;
+                        
+                        document.querySelectorAll('.technique-item').forEach(i => {
+                            i.classList.remove('selected');
+                        });
+                        
+                        document.querySelectorAll('.example-item').forEach(i => {
+                            i.classList.remove('selected');
+                        });
+                    }, 1500);
+                }
+            }
+            
+            // 檢查所有答案
+            document.getElementById('checkAnswers').addEventListener('click', function() {
+                const totalMatches = Object.keys(matches).length;
+                if (totalMatches === 6) {
+                    document.getElementById('result').textContent = '太棒了！所有配對都正確！你已經掌握了這些說明手法！';
+                    document.getElementById('result').className = 'result success';
+                } else {
+                    document.getElementById('result').textContent = `你已經完成了 ${totalMatches}/6 個配對，繼續加油！`;
+                    document.getElementById('result').className = 'result';
+                }
+                document.getElementById('result').style.display = 'block';
+            });
+            
+            // 重置遊戲
+            document.getElementById('resetGame').addEventListener('click', function() {
+                selectedTechnique = null;
+                selectedExample = null;
+                
+                document.querySelectorAll('.matching-item').forEach(item => {
+                    item.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                document.getElementById('result').style.display = 'none';
+                
+                // 清空配對記錄
+                for (let key in matches) {
+                    delete matches[key];
+                }
+            });
+        });
+    </script>
+</body>
+</html>
